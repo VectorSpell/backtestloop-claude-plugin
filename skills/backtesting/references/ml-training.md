@@ -287,6 +287,10 @@ Available in **both** training runs **and** backtest strategies. Loads pickle fi
 
 Default filename is `"model.pkl"`. Pass a different filename if you saved with a different name (e.g. `filename="scaler.pkl"`).
 
+For a file that is not a pickle (a PyTorch `model.pt`, for example), `get_training_artifact_dir(training_run_id)`
+from the same module returns the training run's folder as a `Path`, and fetches the files first when they are not
+on the runner yet.
+
 To use a trained model in a backtest: load it ONCE (Backtrader: in `__init__`; VectorBT: at module level, outside
 `signals()`), and ALSO set the backtest's `training_run_id` parameter to the same id. The parameter is what makes
 the platform stage the artifacts for the run and route it to a GPU when needed; without it the model file is not
@@ -718,10 +722,12 @@ delete_file
    ```
 
 4. **Note for the strategy**: For PyTorch models, `load_trained_model()` won't work since it uses `pickle.load()`.
-   Instead, the strategy must load directly:
+   Instead, take the training run's folder from `bb_models` and load the file from it:
    ```python
-   import torch, os
-   model_path = f"/io/artifacts/{os.environ['_ARTIFACT_USER_ID']}/training_{TRAINING_RUN_ID}/model.pt"
+   import torch
+   from bb_models import get_training_artifact_dir
+
+   model_path = get_training_artifact_dir(TRAINING_RUN_ID) / "model.pt"
    model = MyModel()
    model.load_state_dict(torch.load(model_path))
    model.eval()

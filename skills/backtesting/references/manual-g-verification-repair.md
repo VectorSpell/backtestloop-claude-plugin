@@ -77,7 +77,7 @@ The only native vbt factories are `MA, MSTD, BBANDS, RSI, STOCH, MACD, ATR, OBV`
 - `.shift(-1)`, centered rolling windows, full-sample normalization - lookahead;
 - Python `and`/`or` on Backtrader line objects in `__init__`;
 - a missing import for anything used (`pd.`, `np.` with no import - passes syntax, fails at runtime);
-- network, subprocess, filesystem, `eval`/`exec`, or dynamic package installs inside strategy code - the strategy has no business doing any of these (the platform injects all data);
+- strategy code that opens network connections or files, starts other programs, runs text as code, or adds packages at run time - the strategy has no business doing any of these (the platform injects all data);
 - engine wiring of any kind: `bt.Cerebro`, `bt.feeds.*`, `setcommission`, `vbt.Portfolio.*` in the `signals()` path;
 - both `import backtrader` and `import vectorbt` in one file (breaks engine auto-detection).
 
@@ -208,7 +208,7 @@ Expected properties:
 | `DATA_ALIGNMENT_INVALID` | Data | signal columns differ from close | Explicitly align index/columns |
 | `INDICATOR_WARMUP` | Indicator | all NaN on short dataset | Extend data or reduce documented period; never fill zero silently |
 | `INDICATOR_CONVENTION` | Indicator | RSI differs across engines | Apply selected profile |
-| `NUMBA_TYPING` | Implementation | pandas object in `@njit` or object-typed signals | Convert outside callback; pass arrays/scalars; cast signals to Boolean |
+| `NUMBA_TYPING` | Implementation | pandas object in `@njit` or object-typed signals | Convert outside callback; hand the `@njit` function NumPy arrays or scalars; cast signals to Boolean |
 | `NUMBA_CACHE_LOCATOR` | Runtime packaging | `no locator available` for `cache=True` | Use plain `@njit` (no `cache=True`) in strategy files - the sandbox has no stable file locator |
 | `SIGNAL_NO_EVENTS` | Strategy | no crosses | Diagnose rules/data; do not fabricate orders |
 | `SIGNAL_CONFLICT` | Strategy | long and short same bar | Apply explicit conflict policy |

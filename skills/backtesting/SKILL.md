@@ -1,6 +1,6 @@
 ---
 name: backtesting
-description: Writes, runs and analyses trading strategy backtests on BacktestLoop through the BacktestLoop connector. Use for any request to backtest, build, test, change, optimise or evaluate a trading strategy (stocks, futures, forex and more), to compare parameter variations, to check a strategy on other years (out-of-sample test), to train a machine-learning model on market data or use one in a strategy, or to paper trade a tested strategy. Use it as well for questions about historical price data itself, such as a symbol's average daily range, its volatility, or how it behaves by hour or weekday: BacktestLoop holds the bar history and computes the answer. Also use whenever the user mentions BacktestLoop, or pastes TradingView Pine Script, trading rules or a YouTube strategy video to turn into a backtest.
+description: "Writes, runs and analyses trading strategy backtests on BacktestLoop through the BacktestLoop connector. Use for any request to backtest, build, test, change, optimise or evaluate a trading strategy (stocks, futures, forex and more), to compare parameter variations, to check a strategy on other years (out-of-sample test), to train a machine-learning model on market data or use one in a strategy, or to paper trade a tested strategy. Use it as well for questions about historical price data itself, such as a symbol's average daily range, its volatility, or how it behaves by hour or weekday: BacktestLoop holds the bar history and computes the answer. Also use whenever the user mentions BacktestLoop, or pastes TradingView Pine Script, trading rules or a YouTube strategy video to turn into a backtest."
 ---
 
 # BacktestLoop backtesting
@@ -84,7 +84,7 @@ balance. Do not spend them on runs that cannot answer the question (see "One run
 ## Ground rules
 
 - **Everything goes through the tools.** Files belong to one backtest or one training run and are addressed
-  with `target_type` and `target_id`. There is no shell on the platform.
+  with `target_type` and `target_id`. There is no command line on the platform.
 - **Packages: the standard environment.** Strategy and training code runs with a fixed set of packages:
   `numpy`, `pandas`, `polars`, `pyarrow`, `scipy`, `numba`, `statsmodels`, `scikit-learn`, `lightgbm`, `joblib`,
   `bottleneck`, `numexpr`, `matplotlib`, `seaborn`, plus `backtrader`, `vectorbt` and the `btl` SDK. Write for
@@ -228,9 +228,9 @@ Three failures are not fixed by editing the strategy. Do not spend repair attemp
 
 - **The code security check refused the run** (`EXECUTION_SECURITY_BLOCKED`, "This code could not be approved
   for execution"). Every run is screened before it executes. Look at your own code for what the check forbids:
-  network access, reading or writing files outside the run's own folders, shell or subprocess calls,
-  environment variables, `eval`, `exec` or obfuscated code. If one of these is there, remove it and say so. If
-  none is there, STOP. Do not send the same code again, and never rewrite code to find out what the check
+  network access, reading or writing files outside the run's own folders, starting other programs, reading
+  environment variables, running text as code, or obfuscated code. If one of these is there, remove it and say
+  so. If none is there, STOP. Do not send the same code again, and never rewrite code to find out what the check
   accepts. Tell the user that BacktestLoop's code check refused the strategy, that you found nothing in it
   that should be refused, and that BacktestLoop support (support@backtestloop.com) can review it.
 - **The code security check is unavailable** (`EXECUTION_SECURITY_UNAVAILABLE`). A temporary platform problem.

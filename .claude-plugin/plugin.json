@@ -1,7 +1,7 @@
 {
   "name": "backtestloop",
   "displayName": "BacktestLoop",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Backtest trading strategies with BacktestLoop: Claude writes the strategy code, BacktestLoop supplies the market data, runs it and stores the results. Simulation only, no real orders.",
   "author": {
     "name": "VectorSpell Ltd",
