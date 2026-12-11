@@ -23,33 +23,45 @@ Read each required file IN FULL before the step it belongs to, once per conversa
 
 | Before you... | Read |
 |---|---|
-| write or change ANY strategy code | `references/code-generation-spec.md`, `references/manual-00-platform-contract.md`, `references/manual-a-operating-contract.md`, `references/manual-b-data-math-timing.md`, `references/manual-sdk-btl.md`, then the engine handbook below |
-| ...for the VectorBT engine (the default) | `references/manual-d-vectorbt.md`; `references/manual-appendix-b-vectorbt-registry.md` when you use vectorbt's own indicators |
-| ...for the Backtrader engine | `references/manual-c-backtrader.md`; `references/manual-appendix-a-backtrader-registry.md` for every `bt.ind.*` name you use |
-| use an indicator that is not built in, or a custom one | `references/manual-f-indicator-recipes.md`; `references/manual-e-parity-implementations.md` when a named convention or cross-engine parity is asked for |
-| use more than one symbol or timeframe | `references/multi-symbol-multi-timeframe.md` |
-| choose a symbol, dates or defaults, or a symbol is not found | `references/symbols-data-and-defaults.md` |
-| run a backtest for the first time, and when a run fails | `references/manual-g-verification-repair.md` |
-| report any result, including its charts | `references/results-and-reporting.md` |
-| compare variations or sweep parameters | `references/experiments.md` |
-| test other years (robustness) | `references/out-of-sample-testing.md` |
-| answer a question about market data itself | `references/market-analysis.md` |
-| do anything with machine learning | `references/ml-training.md` |
-| deploy or manage paper trading | `references/paper-trading.md` |
+| write or change ANY strategy code | [the code generation spec](references/code-generation-spec.md), [the platform contract](references/manual-00-platform-contract.md), [Part A (operating contract)](references/manual-a-operating-contract.md), [Part B (data, maths and timing)](references/manual-b-data-math-timing.md), [the btl Strategy SDK reference](references/manual-sdk-btl.md), then the engine handbook below |
+| ...for the VectorBT engine (the default) | [Part D (VectorBT handbook)](references/manual-d-vectorbt.md); [Appendix B (VectorBT registry)](references/manual-appendix-b-vectorbt-registry.md) when you use vectorbt's own indicators |
+| ...for the Backtrader engine | [Part C (Backtrader handbook)](references/manual-c-backtrader.md); [Appendix A (Backtrader registry)](references/manual-appendix-a-backtrader-registry.md) for every `bt.ind.*` name you use |
+| use an indicator that is not built in, or a custom one | [Part F (indicator recipes)](references/manual-f-indicator-recipes.md); [Part E (parity implementations)](references/manual-e-parity-implementations.md) when a named convention or cross-engine parity is asked for |
+| use more than one symbol or timeframe | [the multi-symbol and multi-timeframe guide](references/multi-symbol-multi-timeframe.md) |
+| choose a symbol, dates or defaults, or a symbol is not found | [the symbols, data and defaults guide](references/symbols-data-and-defaults.md) |
+| run a backtest for the first time, and when a run fails | [Part G (verification and repair)](references/manual-g-verification-repair.md) |
+| report any result, including its charts | [the results and reporting guide](references/results-and-reporting.md) |
+| compare variations or sweep parameters | [the experiments guide](references/experiments.md) |
+| test other years (robustness) | [the out-of-sample testing guide](references/out-of-sample-testing.md) |
+| answer a question about market data itself | [the market analysis guide](references/market-analysis.md) |
+| do anything with machine learning | [the ML training guide](references/ml-training.md) |
+| deploy or manage paper trading | [the paper trading guide](references/paper-trading.md) |
 
-The engine manual is one document split by part. Its section numbers tell you the file: A-xx
-`manual-a-operating-contract.md`, B-xx `manual-b-data-math-timing.md`, C-xx `manual-c-backtrader.md`, D-xx
-`manual-d-vectorbt.md`, E-xx `manual-e-parity-implementations.md`, F-xx `manual-f-indicator-recipes.md`, G-xx
-`manual-g-verification-repair.md`, H-xx `manual-h-workflow.md`, the packaging notes
-`manual-i-packaging.md`, the Strategy SDK (`btl`, also numbered I-xx) `manual-sdk-btl.md`, Appendix A to D
-`manual-appendix-a-backtrader-registry.md`, `manual-appendix-b-vectorbt-registry.md`,
-`manual-appendix-c-sources.md`, `manual-appendix-d-checklist.md`. Run through
-`manual-appendix-d-checklist.md` before the first run of every new strategy.
+The engine manual is one document split by part. Its section numbers tell you the file:
 
-When statements appear to conflict, this order decides: (1) the platform contract
-(`manual-00-platform-contract.md`, B-02, C-03, D-05) and the Strategy SDK rules (`manual-sdk-btl.md`); (2) the
-exact-symbol registries (Appendix A, Appendix B, D-02), never overridden from memory; (3) the canonical formulas
-(B-03, B-04, Part E); (4) everything else.
+- A-xx: [Part A (operating contract)](references/manual-a-operating-contract.md)
+- B-xx: [Part B (data, maths and timing)](references/manual-b-data-math-timing.md)
+- C-xx: [Part C (Backtrader handbook)](references/manual-c-backtrader.md)
+- D-xx: [Part D (VectorBT handbook)](references/manual-d-vectorbt.md)
+- E-xx: [Part E (parity implementations)](references/manual-e-parity-implementations.md)
+- F-xx: [Part F (indicator recipes)](references/manual-f-indicator-recipes.md)
+- G-xx: [Part G (verification and repair)](references/manual-g-verification-repair.md)
+- H-xx: [Part H (workflow)](references/manual-h-workflow.md)
+- I-xx: [Part I (packaging notes)](references/manual-i-packaging.md) and, with the same numbering,
+  [the btl Strategy SDK reference](references/manual-sdk-btl.md)
+- The appendices: [Appendix A (Backtrader registry)](references/manual-appendix-a-backtrader-registry.md),
+  [Appendix B (VectorBT registry)](references/manual-appendix-b-vectorbt-registry.md),
+  [Appendix C (sources)](references/manual-appendix-c-sources.md) and
+  [Appendix D (checklist)](references/manual-appendix-d-checklist.md)
+
+Run through [Appendix D (checklist)](references/manual-appendix-d-checklist.md) before the first run of every new
+strategy.
+
+When statements appear to conflict, this order decides: (1)
+[the platform contract](references/manual-00-platform-contract.md) with B-02, C-03 and D-05, and the Strategy SDK
+rules in [the btl Strategy SDK reference](references/manual-sdk-btl.md); (2) the exact-symbol registries
+(Appendix A, Appendix B, D-02), never overridden from memory; (3) the canonical formulas (B-03, B-04, Part E);
+(4) everything else.
 
 ## The tools
 
@@ -96,7 +108,7 @@ balance. Do not spend them on runs that cannot answer the question (see "One run
   models, `btl.ta` or plain pandas for indicators). TA-Lib is never available.
 - **The symbol decides everything else.** Check `get_symbol_coverage` before every create and before every
   update that changes symbol, dates or timeframe. Clamp to what the data and the plan allow, and say what you
-  adjusted. Details: `references/symbols-data-and-defaults.md`.
+  adjusted. Details: [the symbols, data and defaults guide](references/symbols-data-and-defaults.md).
 - **Defaults, not questions.** Dates, cash, timeframe, engine and sizing all have defaults (the last 6 months,
   100000 USD, the natural timeframe or 1h, auto, 1% risk per trade with a stop or 25% of equity without). Never
   block a request to ask about them. Only a symbol that cannot be determined justifies a question.
@@ -129,7 +141,7 @@ depend on the running P&L, custom `notify_order` / `notify_trade` behaviour, or 
 GPU is not a reason to switch, and neither is a stop loss.
 
 The platform picks the engine from the code: leave `engine` unset. Never mix both engines in one file. The
-exact markers and both file shapes are in `references/code-generation-spec.md`.
+exact markers and both file shapes are in [the code generation spec](references/code-generation-spec.md).
 
 ## Stops, targets and sizing are settings, not code
 
@@ -153,7 +165,7 @@ the current one with `get_backtest` and send the complete object, including the 
 `get_backtest` does not show the backtest's `strategy_params` and you did not set them yourself in this
 conversation, do not write a partial object over settings you cannot see: say that the current strategy
 settings could not be read, and ask before replacing them. All settings, their meaning and the `btl` library (`import btl`) for
-indicators, events, sessions and market structure are in `references/manual-sdk-btl.md`.
+indicators, events, sessions and market structure are in [the btl Strategy SDK reference](references/manual-sdk-btl.md).
 
 ## Flows
 
@@ -178,7 +190,7 @@ indicators, events, sessions and market structure are in `references/manual-sdk-
 8. `get_results_summary` for the result id, `get_result` for metrics and curves, and the trade list or console
    output where the report needs them.
 9. Check your implementation against the trade list, then report, with charts where this conversation can show
-   them: see `references/results-and-reporting.md`.
+   them: see [the results and reporting guide](references/results-and-reporting.md).
 
 Skip steps 7 to 9 only when the user says not to run ("just create it", "don't run yet").
 
@@ -194,7 +206,7 @@ A change that should NOT be run ("change the name but don't run") is just the `u
 
 ### C) Change the strategy code of an existing backtest
 
-1. `list_files` and `read_file` (`strategy.py`); `grep_files` and `glob_files` find the exact places.
+1. `list_files` and `read_file` on the strategy file; `grep_files` and `glob_files` find the exact places.
 2. Apply surgical edits with `edit_file` or `multiedit_file`. For larger changes read the file, rebuild it and
    `write_file` the full content. The file tools are the only way to change code; `update_backtest` does not.
 3. `check_python_syntax` on every changed file; repair until clean.
@@ -216,7 +228,7 @@ backtest "to make a result official": an identical run only duplicates the resul
 1. Read the cause: `get_backtest_status` (`status_message` holds the exception) and `get_backtest_log` for the
    full traceback. A failed run stores no result.
 2. Classify the error (G-10): syntax or import, a missing package (follow the packages rule under Ground
-   rules), a wrong API or type (see the type traps in `references/code-generation-spec.md`), strategy logic,
+   rules), a wrong API or type (see the type traps in [the code generation spec](references/code-generation-spec.md)), strategy logic,
    or data and coverage.
 3. Patch ONLY the failing layer with targeted edits. Do not rewrite a valid strategy because of an
    environmental failure. On `AttributeError: '<type>' object has no attribute '<name>'` the type is wrong:
@@ -276,11 +288,11 @@ Look at the equity and drawdown curves, check the implementation against the tra
 return %, the headline metrics, the assumed defaults in one line, then a plain-English verdict and exactly ONE
 suggested next experiment. After a good result that has not been tested on other years, offer the
 out-of-sample test. A losing or zero-trade outcome is a real finding: report it as it is, never retry it away.
-The full reporting rules are in `references/results-and-reporting.md`.
+The full reporting rules are in [the results and reporting guide](references/results-and-reporting.md).
 
 Show results as charts when this conversation can display them, without being asked: the Claude app on the web
 and desktop draws charts in the reply, Claude Code in a terminal cannot. After a run that means the equity curve
 with the drawdown underneath; experiments and out-of-sample tests get bar charts of their returns. Where charts
 cannot be shown, write no plotting code or chart files; end the report with the backtest's page in the
 BacktestLoop app instead (the `app_url` that `get_result` returns). The numbers always stay in
-the text. What to draw and from which data: "Charts" in `references/results-and-reporting.md`.
+the text. What to draw and from which data: "Charts" in [the results and reporting guide](references/results-and-reporting.md).

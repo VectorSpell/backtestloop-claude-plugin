@@ -9,7 +9,7 @@ robustness check, and deliberately simple: one row per year.
 - When the user asks to validate, stress-test or check robustness, or asks "would this work in other years?".
 - After any good full-run result that has not been tested out of sample yet, offer it as the next step.
 - It is a different feature from experiments: the strategy stays IDENTICAL and only the period changes (see
-  `experiments.md` for the distinction).
+  [the experiments guide](experiments.md) for the distinction).
 
 ## How
 
@@ -43,7 +43,7 @@ plainly.
 - A per-year table (year, return, Sharpe, win rate, trades), then: "profitable in X of N out-of-sample years;
   worst: <year> (<return>)".
 - Where this conversation can show charts, add bars of return % per year in time order, with the in-sample
-  result as a separate labelled bar; see "Charts" in `results-and-reporting.md`. The table stays in the text.
+  result as a separate labelled bar; see "Charts" in [the results and reporting guide](results-and-reporting.md). The table stays in the text.
 - Count only years OUTSIDE the backtest's own range in that verdict. Mark partial and full in-sample rows as
   such and never present them as out-of-sample validation.
 - Years with fewer than 5 trades are INCONCLUSIVE: say so instead of counting them as pass or fail.

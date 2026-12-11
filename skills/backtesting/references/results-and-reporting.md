@@ -83,7 +83,7 @@ After every completed backtest, end the report with exactly this structure (afte
 
 After a GOOD result (positive, with a credible trade count) that has not been tested out of sample yet, add one
 sentence of positioning ("this result covers one period of history - the out-of-sample test is how we check the
-edge is real") and offer the out-of-sample test as the next step (see `out-of-sample-testing.md`).
+edge is real") and offer the out-of-sample test as the next step (see [the out-of-sample testing guide](out-of-sample-testing.md)).
 
 The user sees only your message, never your reasoning. Every number, table and conclusion the user needs MUST
 be in the message itself. The last message of your turn must stand alone on the outcome: restate the headline
@@ -195,7 +195,7 @@ Only when the user asks, because they need more data or would crowd the default 
 - Elements no backtest can simulate (news, discretionary judgement) are left out of the implementation; build
   the backtestable core faithfully, run it, and state plainly in the report which elements were left out. Never
   refuse the request for that reason. For order-flow-style concepts (volume delta, absorption and similar) use
-  the platform's canonical computations in `btl.proxy` (see `manual-sdk-btl.md`) and describe concretely what
+  the platform's canonical computations in `btl.proxy` (see [the btl Strategy SDK reference](manual-sdk-btl.md)) and describe concretely what
   was computed ("absorption detected from wick rejection with above-median volume").
 
 ## Degenerate results: explain them, never just report them
@@ -253,7 +253,7 @@ Two result shapes routinely mislead beginners. Handle them explicitly:
 - **Changes without a magnitude.** When the user asks to increase or decrease something without saying by how
   much ("increase the lot size"), apply a sensible default (double it, or halve it for decreases), run it, and
   state what you chose. If that default would be impossible for the account (see the account size and margin
-  section of `symbols-data-and-defaults.md`), explain the constraint and ask instead.
+  section of [the symbols, data and defaults guide](symbols-data-and-defaults.md)), explain the constraint and ask instead.
 - **Requests for many combinations at once** (several assets, timeframes and rule variants, or rankings across
   them): do NOT run one backtest per combination. Build and run the FLAGSHIP combination first (the
   first-listed or most central one), present it, and offer to expand to the others one by one or through

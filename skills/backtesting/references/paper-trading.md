@@ -53,7 +53,7 @@ result (`get_results_summary` gives the result ids). It always returns a status 
   logic does; only counters that span restarts or running-P&L gates do not), add
   `live_resume_replay_safe = True` as the first line of the `Strategy` class body (`edit_file`), run the
   backtest again, and deploy the NEW result it produces. If the state is genuinely path-dependent, implement
-  `live_resume_state()` and `load_live_resume_state(state)` instead (see `manual-c-backtrader.md`). VectorBT
+  `live_resume_state()` and `load_live_resume_state(state)` instead (see [Part C (Backtrader handbook)](manual-c-backtrader.md)). VectorBT
   strategies need nothing: they are replay-safe by construction.
 
 Use `check_paper_eligibility` for "could I...?" questions without deploying.

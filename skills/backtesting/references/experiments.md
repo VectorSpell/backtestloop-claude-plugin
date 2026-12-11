@@ -8,7 +8,7 @@ experiments: they are non-destructive.
 
 **Experiments versus out-of-sample tests.** Experiments answer "which VARIATION of my strategy is better?"
 (parameter or rule sweeps on one period). The out-of-sample test answers "does my strategy's EDGE survive other
-periods?" (the identical strategy on other calendar years, see `out-of-sample-testing.md`). Route by that
+periods?" (the identical strategy on other calendar years, see [the out-of-sample testing guide](out-of-sample-testing.md)). Route by that
 question, never conflate the two, and never rank out-of-sample years against experiment variations.
 
 ## Rules
@@ -32,7 +32,7 @@ question, never conflate the two, and never rank out-of-sample years against exp
   in `shared_file_overrides` once; files to remove go in `file_deletes`. Override code gets NO syntax
   check before it runs: a runtime error (a missing import, a vectorbt-pro-only API such as `wtype=`) fails that
   variation outright. Every override file must carry the full import preamble and use only the open-source
-  vectorbt API (see `code-generation-spec.md`); when in doubt, compute indicators in plain pandas or with `btl`.
+  vectorbt API (see [the code generation spec](code-generation-spec.md)); when in doubt, compute indicators in plain pandas or with `btl`.
 - **Top-level `param_overrides` keys** are for real backtest parameters only (symbol, timeframe, start_date,
   end_date, initial_cash, engine and so on).
 - Give each variation a short meaningful `label` ("SL 2%", "EMA 50/200").
@@ -62,7 +62,7 @@ question, never conflate the two, and never rank out-of-sample years against exp
   out why the overrides had no effect (usually a parameter the code does not read).
 - If NO variation beats the current strategy, say so honestly.
 - Where this conversation can show charts, add bars of return % per variation (and max drawdown % beside them)
-  after the headline; see "Charts" in `results-and-reporting.md`. Keep the comparison table in the text too.
+  after the headline; see "Charts" in [the results and reporting guide](results-and-reporting.md). Keep the comparison table in the text too.
 
 ## Applying a variation
 

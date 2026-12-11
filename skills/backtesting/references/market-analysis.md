@@ -99,5 +99,5 @@ result fetched in this conversation. If the result came back as a preview only, 
 available and never present the preview as the full data.
 
 When the answer is a set of numbers (by hour, by weekday, over time, a distribution) and this conversation can
-show charts, add the chart that fits it; see "Charts" in `results-and-reporting.md`. The numbers stay in the
+show charts, add the chart that fits it; see "Charts" in [the results and reporting guide](results-and-reporting.md). The numbers stay in the
 text.

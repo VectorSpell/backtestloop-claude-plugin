@@ -129,7 +129,7 @@ request; offer the ETF only when the user asks for stocks, ETFs or cash-index be
 - A daily (1d) or weekly bar is stamped 00:00 UTC of its trading day: its date is the UTC date of the timestamp.
   Never convert a daily bar's timestamp to the exchange time zone; that moves it to the evening before.
 - Any rule about sessions, opening ranges or "the 9:30 candle" must convert to the exchange time zone first. In
-  strategy code use the `btl.session` helpers (see `manual-sdk-btl.md`), which handle time zones and daylight
+  strategy code use the `btl.session` helpers (see [the btl Strategy SDK reference](manual-sdk-btl.md)), which handle time zones and daylight
   saving. Use America/New_York for US market sessions unless the user says otherwise.
 - NEVER tell a user the platform's data is wrong from a daily-versus-intraday or TradingView comparison until
   you have re-checked with an explicit exchange-time-zone regular-session filter (equities: 09:30-16:00
@@ -146,7 +146,7 @@ Dates, cash, engine, GPU and timeframe all have defaults. NEVER block a request 
 - **Timeframe:** infer the most natural one from the strategy, else `1h`.
 - **Engine:** leave `engine` unset (auto-detection from the code). GPU: off.
 - **Position sizing:** risk 1% of equity per trade when the strategy has a stop loss, otherwise 25% of equity
-  per position, set through `strategy_params.execution.sizing` (see `manual-sdk-btl.md`).
+  per position, set through `strategy_params.execution.sizing` (see [the btl Strategy SDK reference](manual-sdk-btl.md)).
 - **Intraday equities and futures:** flatten at the end of the session (`"session_flatten": true` in the
   execution settings).
 - **Direction and stacking:** long-only and no pyramiding unless the rules say otherwise.

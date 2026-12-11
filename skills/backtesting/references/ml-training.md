@@ -97,7 +97,7 @@ create_training_run
 | `val_split` | float | No | Fraction of train data for validation (0-0.3, default 0.0) |
 | `requires_gpu` | bool | No | Whether a GPU is needed (default: false) |
 | `required_gpu_type` | str | No | GPU type when `requires_gpu` is true: any, t4, l4, a10g, a100, h100 |
-| `code` | str | No | Content of `train.py`; written as `train.py` right after creation |
+| `code` | str | No | Content of the entry file; written to the run's files right after creation |
 
 **GPU guidance:**
 - `requires_gpu: false` - sklearn, xgboost, lightgbm (no GPU needed, faster queue). This is the default and the common case.
@@ -110,14 +110,16 @@ create_training_run
 
 ### Step 2: Write the training code
 
-Either pass the code as `code` in `create_training_run`, or write `train.py` to the training run's files:
+The training code lives in one entry file. Either pass the code as `code` in `create_training_run`, or write the
+entry file to the training run's files yourself. Its exact name is in the description of `create_training_run`;
+the examples in this guide show it as `<entry file name>`:
 
 ```
 write_file
 {
   "target_type": "training",
   "target_id": 42,
-  "path": "train.py",
+  "path": "<entry file name>",
   "content": "<full Python code - see template below>"
 }
 ```
@@ -215,7 +217,7 @@ the SAME order as during training. This is the most common source of bugs.
 
 ## Training Code Contract
 
-The file `train.py` must define:
+The entry file must define:
 
 ```python
 def train(df: pd.DataFrame, artifact_dir: str, params: dict) -> dict:
@@ -239,7 +241,7 @@ def test(df: pd.DataFrame, artifact_dir: str, params: dict) -> dict:
 
 Same signature but receives the held-out test data. Return keys are auto-prefixed with `test_` if not already present (e.g. returning `{"accuracy": 0.55}` becomes `{"test_accuracy": 0.55}` in metrics).
 
-**No side effects at import time.** The platform imports `train.py` before calling `train()`. The module must
+**No side effects at import time.** The platform imports the entry file before calling `train()`. The module must
 import cleanly: no `os.makedirs`, file writes, data fetches or network calls at module level. Do that work inside
 `train()` and write every artifact into `artifact_dir` only. (A real failure: a module-level `os.makedirs("output")`
 ended the run with "Training entry point failed to load ... PermissionError".)
@@ -287,9 +289,9 @@ Available in **both** training runs **and** backtest strategies. Loads pickle fi
 
 Default filename is `"model.pkl"`. Pass a different filename if you saved with a different name (e.g. `filename="scaler.pkl"`).
 
-For a file that is not a pickle (a PyTorch `model.pt`, for example), `get_training_artifact_dir(training_run_id)`
-from the same module returns the training run's folder as a `Path`, and fetches the files first when they are not
-on the runner yet.
+For a file that is not a pickle (PyTorch weights, for example), `get_training_artifact_dir(training_run_id)`
+from the same module returns the training run's folder as a `Path`, and brings the files over first when they
+are not on the runner yet.
 
 To use a trained model in a backtest: load it ONCE (Backtrader: in `__init__`; VectorBT: at module level, outside
 `signals()`), and ALSO set the backtest's `training_run_id` parameter to the same id. The parameter is what makes
@@ -303,14 +305,14 @@ there.
 Use this as a starting point. Adapt indicators, model type, and target to the user's needs.
 
 ```python
-# train.py
+# The training entry file
 import pandas as pd
 import numpy as np
 import pickle
 from bb_training import compute_indicators
 
 
-# ── CONFIGURATION ──────────────────────────────────────────────────────────
+# == CONFIGURATION ==========================================================
 # Raw indicators - computed by compute_indicators().
 # The SAME indicators (type + period) must be replicated in the strategy.
 INDICATORS = {
@@ -330,7 +332,7 @@ FEATURE_COLS = [
 ]
 
 
-# ── HELPERS ────────────────────────────────────────────────────────────────
+# == HELPERS ================================================================
 
 def _prepare_features(df):
     """Compute indicators, normalize price-level features, build X and y."""
@@ -350,7 +352,7 @@ def _prepare_features(df):
     return X, y
 
 
-# ── REQUIRED: train() ─────────────────────────────────────────────────────
+# == REQUIRED: train() =====================================================
 
 def train(df, artifact_dir, params):
     from sklearn.ensemble import RandomForestClassifier
@@ -388,7 +390,7 @@ def train(df, artifact_dir, params):
     return metrics
 
 
-# ── OPTIONAL: test() ───────────────────────────────────────────────────────
+# == OPTIONAL: test() =======================================================
 
 def test(df, artifact_dir, params):
     """Evaluate on held-out test data. Called automatically if test_split > 0."""
@@ -421,12 +423,12 @@ def test(df, artifact_dir, params):
 After training run #42 completes, create a normal backtest with this strategy code: `create_backtest` with the code and `training_run_id: 42`, then `check_python_syntax` and `run_backtest`.
 
 ```python
-# strategy.py
+# The strategy file
 import backtrader as bt
 import numpy as np
 from bb_models import load_trained_model
 
-TRAINING_RUN_ID = 42  # ← Replace with actual training run ID
+TRAINING_RUN_ID = 42  # replace with the actual training run id
 
 
 class Strategy(bt.Strategy):
@@ -439,7 +441,7 @@ class Strategy(bt.Strategy):
         self.model = load_trained_model(TRAINING_RUN_ID)
 
         # CRITICAL: Must match training indicators EXACTLY
-        # Same types, same periods, same order as INDICATORS dict in train.py
+        # Same types, same periods, same order as the INDICATORS dict in the training entry file
         self.sma_20 = bt.ind.SMA(self.data.close, period=20)
         self.ema_10 = bt.ind.EMA(self.data.close, period=10)
         self.rsi_14 = bt.ind.RSI(self.data.close, period=14)
@@ -505,8 +507,8 @@ close / self.sma_20[0] - 1
 
 **Indicators that MUST be normalized:**
 - SMA, EMA, WMA, DEMA, TEMA, KAMA (all moving averages)
-- BBands upper/middle/lower → use `(close - bb_mid) / (bb_upper - bb_lower)` or `close / bb_mid - 1`
-- VWAP → use `close / vwap - 1`
+- BBands upper/middle/lower: use `(close - bb_mid) / (bb_upper - bb_lower)` or `close / bb_mid - 1`
+- VWAP: use `close / vwap - 1`
 - Any custom indicator on the price scale
 
 **Why ratio-based normalization works across symbols and date ranges:**
@@ -522,13 +524,12 @@ Data is split **chronologically** (not randomly - time series data must preserve
 
 Given a dataset of N bars with `test_split=0.2` and `val_split=0.1`:
 
-```
-|←--- Training (72%) ---→|←- Val (8%) -→|←-- Test (20%) --→|
-|    bars 0-719           | bars 720-799  |  bars 800-999    |
-```
+| Training (72%) | Validation (8%) | Test (20%) |
+|---|---|---|
+| bars 0-719 | bars 720-799 | bars 800-999 |
 
-1. **Test set**: Last `N × test_split` bars are held out (bars 800-999)
-2. **From remaining**: Last `remaining × val_split` bars become validation (bars 720-799)
+1. **Test set**: Last `N * test_split` bars are held out (bars 800-999)
+2. **From remaining**: Last `remaining * val_split` bars become validation (bars 720-799)
 3. **Rest**: Training data (bars 0-719)
 
 - `train()` receives the training portion as `df`
@@ -543,22 +544,22 @@ Training runs use dedicated file storage. The primary files:
 
 | File | Purpose |
 |------|---------|
-| `train.py` | Main training script (must define `train()`) |
+| The entry file | Main training script (must define `train()`) |
 | `requirements.txt` | Only for packages outside the standard environment, one per line (see Step 2) |
-| Any `.py` files | Additional modules importable from `train.py` |
+| Other Python files | Additional modules the entry file can import |
 
 All file tools take `target_type: "training"` and `target_id: <training run id>`.
 
 ### Write a file
 ```
 write_file
-{ "target_type": "training", "target_id": 42, "path": "train.py", "content": "..." }
+{ "target_type": "training", "target_id": 42, "path": "<entry file name>", "content": "..." }
 ```
 
 ### Read a file
 ```
 read_file
-{ "target_type": "training", "target_id": 42, "path": "train.py" }
+{ "target_type": "training", "target_id": 42, "path": "<entry file name>" }
 ```
 
 ### Edit a file (single replacement)
@@ -567,7 +568,7 @@ edit_file
 {
   "target_type": "training",
   "target_id": 42,
-  "path": "train.py",
+  "path": "<entry file name>",
   "old_string": "n_estimators=100",
   "new_string": "n_estimators=200"
 }
@@ -579,7 +580,7 @@ multiedit_file
 {
   "target_type": "training",
   "target_id": 42,
-  "path": "train.py",
+  "path": "<entry file name>",
   "edits": [
     {"old_string": "n_estimators=100", "new_string": "n_estimators=200"},
     {"old_string": "random_state=42", "new_string": "random_state=0"}
@@ -596,7 +597,7 @@ list_files
 ### Delete a file
 ```
 delete_file
-{ "target_type": "training", "target_id": 42, "path": "train.py" }
+{ "target_type": "training", "target_id": 42, "path": "<entry file name>" }
 ```
 
 ---
@@ -608,7 +609,7 @@ delete_file
 1. **Get the training run** (`get_training_run`) and read its status message, the tail of the execution output
    and the metrics.
 
-2. **Read the current code:** `read_file` with `path: "train.py"`.
+2. **Read the current code:** `read_file` on the entry file.
 
 3. **Diagnose** the error from the traceback.
 
@@ -620,8 +621,8 @@ delete_file
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `No train() function found` | Missing or misspelled `train` function | Ensure `def train(df, artifact_dir, params):` exists in `train.py` |
-| `No training code provided` | `train.py` is empty or missing | Write `train.py` to file storage |
+| `No train() function found` | Missing or misspelled `train` function | Ensure `def train(df, artifact_dir, params):` exists in the entry file |
+| `No training code provided` | The entry file is empty or missing | Write the entry file to file storage |
 | `No market data returned` | Invalid symbol, date range, or timeframe | Check parameters match supported values |
 | `ModuleNotFoundError: xxx` | The package is not in the standard environment | Use an equivalent from the standard environment, or add the package to `requirements.txt` when the user asked for it |
 | An error saying custom dependencies are disabled on this server | The run carries a `requirements.txt` and the server has extra packages switched off | Delete `requirements.txt`, tell the user the package is not available, use an equivalent from the standard environment |
@@ -647,7 +648,7 @@ delete_file
    - `test_split: 0.2`, `val_split: 0.1`
    - `requires_gpu: false` for sklearn models
 
-2. **Write `train.py`** (as `code` at creation, or with `write_file`) using the template above. Adapt indicators to
+2. **Write the entry file** (as `code` at creation, or with `write_file`) using the template above. Adapt indicators to
    the user's request.
 
 3. **No `requirements.txt`**: `scikit-learn` and `lightgbm` are in the standard environment.
@@ -665,7 +666,7 @@ delete_file
 1. **Get** the training run via `get_training_run` to verify it completed:
    - Check `status == "completed"` and `model_artifact_path` is set.
 
-2. **Read `train.py`** via `read_file` to identify which indicators and features were used.
+2. **Read the entry file** via `read_file` to identify which indicators and features were used.
 
 3. **Create a normal backtest** with a strategy that:
    - Imports and calls `load_trained_model(TRAINING_RUN_ID)` in `__init__`
@@ -681,7 +682,7 @@ delete_file
 
 1. **Get** the training run via `get_training_run` - examine the status message and the output tail.
 
-2. **Read** `train.py` via `read_file` to see the current code.
+2. **Read** the entry file via `read_file` to see the current code.
 
 3. **Diagnose** the error from the traceback.
 
@@ -693,7 +694,7 @@ delete_file
 
 1. **Get results** via `get_training_results` to see current metrics.
 
-2. **Read** `train.py` via `read_file` to understand the current approach.
+2. **Read** the entry file via `read_file` to understand the current approach.
 
 3. **Suggest and implement** improvements:
    - Add more indicators (ATR, MACD, BBands, ADX, etc.)
@@ -702,7 +703,7 @@ delete_file
    - Add feature engineering (lag features, rolling stats, price ratios)
    - Increase training data date range
 
-4. **Update** `train.py` via `edit_file` or `write_file`. Stay inside the standard environment's packages (Step 2).
+4. **Update** the entry file via `edit_file` or `write_file`. Stay inside the standard environment's packages (Step 2).
 
 5. **Re-run** via `run_training` and compare metrics to the previous run.
 
@@ -716,9 +717,9 @@ delete_file
    disabled on this server, deep-learning packages are not available there: delete the file, say so, and offer a
    standard model instead (`scikit-learn`'s `MLPClassifier` or `lightgbm`, on CPU).
 
-3. **Write `train.py`** via `write_file` using PyTorch. Save model with:
+3. **Write the entry file** via `write_file` using PyTorch. Save model with:
    ```python
-   torch.save(model.state_dict(), f"{artifact_dir}/model.pt")
+   torch.save(model.state_dict(), f"{artifact_dir}/model.pth")
    ```
 
 4. **Note for the strategy**: For PyTorch models, `load_trained_model()` won't work since it uses `pickle.load()`.
@@ -727,7 +728,7 @@ delete_file
    import torch
    from bb_models import get_training_artifact_dir
 
-   model_path = get_training_artifact_dir(TRAINING_RUN_ID) / "model.pt"
+   model_path = get_training_artifact_dir(TRAINING_RUN_ID) / "model.pth"
    model = MyModel()
    model.load_state_dict(torch.load(model_path))
    model.eval()
@@ -737,7 +738,7 @@ delete_file
 
 1. Read the backtest (`get_backtest`) and take `params.training_run_id`.
 
-2. Read the training run (`get_training_run`) and its `train.py` (`read_file`) to understand the current feature
+2. Read the training run (`get_training_run`) and its the entry file (`read_file`) to understand the current feature
    set before changing anything.
 
 3. Change, re-run and re-test as in playbooks C and D, then re-run the backtest so it uses the new model.
@@ -760,7 +761,7 @@ with open(f"{artifact_dir}/scaler.pkl", "wb") as f:
 
 # PyTorch
 import torch
-torch.save(model.state_dict(), f"{artifact_dir}/model.pt")
+torch.save(model.state_dict(), f"{artifact_dir}/model.pth")
 ```
 
 Default filename for `load_trained_model()` is `"model.pkl"`. For other filenames: `load_trained_model(42, filename="scaler.pkl")`.
@@ -773,7 +774,7 @@ Default filename for `load_trained_model()` is `"model.pkl"`. For other filename
 
 2. **Always normalize price-level features.** Never feed raw SMA/EMA/BBands values to a model - convert to ratios (`close / indicator - 1`). Raw values don't generalize across price ranges and produce biased predictions. RSI, ROC, Stochastic, and similar bounded indicators are already normalized.
 
-3. **`train.py` must define `def train(df, artifact_dir, params) -> dict`.** This is the only hard requirement for the code, together with importing without side effects.
+3. **The entry file must define `def train(df, artifact_dir, params) -> dict`.** This is the only hard requirement for the code, together with importing without side effects.
 
 4. **Do NOT modify `df` before passing to `compute_indicators()`.** The DataFrame already has a DatetimeIndex named `'datetime'`. Do not add a `datetime` column - it will cause errors. Pass `df` directly.
 

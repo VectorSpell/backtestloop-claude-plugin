@@ -91,9 +91,9 @@ nvda_hourly = self.getdatabyname("NVDA_1h")
    Multi-timeframe engines often add feeds with **smallest timeframe first**, so indexing can change. Always target feeds by **name**.
 
 2. **Always access specific feeds by name:**
-   - `self.getdatanames()` → list feed names
-   - `self.getdatabyname(name)` → fetch a feed
-   - `d._name` → feed name
+   - `self.getdatanames()`: lists the feed names
+   - `self.getdatabyname(name)`: returns one feed
+   - `d._name`: the feed's name
 
 3. **Orders and positions are per-feed.**
    - Place orders with a feed: `self.buy(data=d, size=1)`, `self.sell(data=d, size=1)`, `self.close(data=d)`
@@ -115,7 +115,7 @@ nvda_hourly = self.getdatabyname("NVDA_1h")
 
 #### Short examples (copyable patterns)
 
-##### A) Build a name→feed map and choose a safe "primary"
+##### A) Build a name-to-feed map and choose a safe "primary"
 
 ```python
 import backtrader as bt
