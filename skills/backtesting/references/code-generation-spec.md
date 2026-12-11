@@ -65,7 +65,8 @@ def signals(data, params):
       - (entries, exits)        - both boolean pd.Series aligned to data["primary"].index
       - (entries, exits, size)  - size is a float pd.Series for per-bar trade sizing
     """
-    close = data["primary"]["close"]
+    primary = data["primary"]
+    close = primary["close"]
     fast = vbt.MA.run(close, window=params.get("fast", 10)).ma
     slow = vbt.MA.run(close, window=params.get("slow", 30)).ma
 
@@ -83,7 +84,7 @@ Use the following conventions for VectorBT:
 * IMPORTS ARE ON YOU - in EVERY strategy file, including experiment `file_overrides`/`shared_file_overrides` code. Nothing is pre-imported. Standard preamble for every file you write:
   `import vectorbt as vbt` + `import pandas as pd` + `import numpy as np` (include pd/np whenever you use them). A missing import PASSES the syntax check and then kills the run with a runtime NameError - this exact mistake has failed real paid runs (`pd.concat` with no `import pandas as pd`).
 * Always include `import vectorbt as vbt` near the top (this is also one of the auto-detect markers - see ENGINE SELECTION below).
-* Read price data from `data["primary"]["close"]` (or `["open"]`, `["high"]`, `["low"]`, `["volume"]`). All series share the same datetime index.
+* Read price data from the primary frame, `data["primary"]`: its columns are `close`, `open`, `high`, `low` and `volume`. All series share the same datetime index.
 * For multi-feed strategies, access each feed by its alias: `data["NVDA_1h"]`, `data["SPY_1d"]`, etc. The "primary" key is always populated alongside the explicit alias.
 * Compute indicators using either VectorBT's built-ins (`vbt.MA.run`, `vbt.RSI.run`, `vbt.MACD.run`, etc.) or plain pandas (`.rolling()`, `.ewm()`, `.diff()`). Both work - pick whichever is clearer.
 * The platform ships OPEN-SOURCE vectorbt, NOT vectorbt-pro. Pro-only APIs pass the syntax check and then crash the run at runtime. Known traps (all have failed real paid runs):

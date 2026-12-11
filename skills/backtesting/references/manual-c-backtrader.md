@@ -119,7 +119,7 @@ The documented contrib study `Fractal` is a namespace exception:
 from backtrader.studies.contrib.fractal import Fractal
 ```
 
-Do not generate `bt.ind.Fractal`; it is not exported there in `1.9.78.123`.
+Do not generate `bt.ind.Fractal`; it is not exported there in version 1.9.78 build 123.
 
 <a id="c-03"></a>
 ## C-03. The platform runner (what BacktestLoop does around your `Strategy` class)
@@ -740,9 +740,10 @@ class MultiAssetTrend(bt.Strategy):
             if self.pending[data] is not None:
                 continue
             position = self.getposition(data)
-            if not position and data.close[0] > self.ema[data][0]:
+            ema = self.ema[data]
+            if not position and data.close[0] > ema[0]:
                 self.pending[data] = self.buy(data=data)
-            elif position and data.close[0] < self.ema[data][0]:
+            elif position and data.close[0] < ema[0]:
                 self.pending[data] = self.close(data=data)
 
     def notify_order(self, order):

@@ -2,7 +2,7 @@
 
 <!-- Generated file: one part of the BacktestLoop engine manual. -->
 
-This registry is generated from the official Backtrader indicator-reference names and introspected against the runtime's **Backtrader 1.9.78.123** package. It is a symbol-resolution aid, not permission to instantiate every row blindly. Several rows are bases, mix-ins, helpers, line operations, or statistical wrappers rather than ordinary end-user indicators.
+This registry is generated from the official Backtrader indicator-reference names and introspected against the runtime's **Backtrader 1.9.78 build 123** package. It is a symbol-resolution aid, not permission to instantiate every row blindly. Several rows are bases, mix-ins, helpers, line operations, or statistical wrappers rather than ordinary end-user indicators.
 
 Rules for using this table:
 

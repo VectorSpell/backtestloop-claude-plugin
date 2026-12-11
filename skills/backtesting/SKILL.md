@@ -27,7 +27,7 @@ Read each required file IN FULL before the step it belongs to, once per conversa
 | ...for the VectorBT engine (the default) | [Part D (VectorBT handbook)](references/manual-d-vectorbt.md); [Appendix B (VectorBT registry)](references/manual-appendix-b-vectorbt-registry.md) when you use vectorbt's own indicators |
 | ...for the Backtrader engine | [Part C (Backtrader handbook)](references/manual-c-backtrader.md); [Appendix A (Backtrader registry)](references/manual-appendix-a-backtrader-registry.md) for every `bt.ind.*` name you use |
 | use an indicator that is not built in, or a custom one | [Part F (indicator recipes)](references/manual-f-indicator-recipes.md); [Part E (parity implementations)](references/manual-e-parity-implementations.md) when a named convention or cross-engine parity is asked for |
-| use more than one symbol or timeframe | [the multi-symbol and multi-timeframe guide](references/multi-symbol-multi-timeframe.md) |
+| use more than one symbol or timeframe | [the extra feeds guide](references/extra-feeds.md) |
 | choose a symbol, dates or defaults, or a symbol is not found | [the symbols, data and defaults guide](references/symbols-data-and-defaults.md) |
 | run a backtest for the first time, and when a run fails | [Part G (verification and repair)](references/manual-g-verification-repair.md) |
 | report any result, including its charts | [the results and reporting guide](references/results-and-reporting.md) |

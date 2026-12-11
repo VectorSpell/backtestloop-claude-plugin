@@ -185,7 +185,8 @@ def signals(data, params):
                                   shares / contracts / lots); NEGATIVE size at an
                                   entry bar opens a SHORT position
     """
-    close = data["primary"]["close"]
+    primary = data["primary"]
+    close = primary["close"]
     fast = vbt.MA.run(close, window=params.get("fast", 10)).ma
     slow = vbt.MA.run(close, window=params.get("slow", 30)).ma
 
@@ -235,7 +236,8 @@ These examples reproduce VectorBT's own defaults. They are not canonical cross-e
 
 ```python
 def signals(data, params):
-    close = data["primary"]["close"]
+    primary = data["primary"]
+    close = primary["close"]
     fast = vbt.MA.run(close, window=params.get("fast", 20), ewm=True)
     slow_ma = vbt.MA.run(close, window=params.get("slow", 50), ewm=True).ma
     entries = fast.ma_crossed_above(slow_ma)

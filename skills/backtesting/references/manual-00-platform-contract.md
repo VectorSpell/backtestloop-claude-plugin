@@ -6,7 +6,7 @@
 
 - Document `BTL-BT-VBT-AGENT-MANUAL`, version 1.1.0-btl (adapted for the BacktestLoop platform runner), researched 2026-07-10.
 - Audience: The BacktestLoop strategy agent (writes strategy files executed by the platform runner).
-- Engine backtrader, 1.9.78.123 (the cloudQuant fork that the platform ships).
+- Engine backtrader, 1.9.78 build 123, the cloudQuant fork that the platform ships.
 - Engine vectorbt, open-source vectorbt as shipped in the platform runtime (NEVER vectorbt-pro).
 - Normative profile: `BTL_CANONICAL_V1`.
 
@@ -38,13 +38,13 @@ This manual was adapted from a standalone-script edition. In BacktestLoop the ag
 
 **Engine auto-detection markers.** The platform routes the file by substring: Backtrader needs one of `import backtrader` / `from backtrader` / `class Strategy(bt.Strategy)`; VectorBT needs one of `import vectorbt` / `from vectorbt` / `vbt.` / `def signals(`. A file containing both `import backtrader` and `import vectorbt` falls back to Backtrader - never mix.
 
-**Version reality.** Backtrader is the `1.9.78.123` cloudQuant fork that the platform ships - the exact-symbol tables in this manual (Appendix A) were introspected against that version and are authoritative. VectorBT is the **open-source** package; vectorbt-**pro** APIs (the `PF` portfolio alias, `wtype=`, `sim_*` arguments) do not exist here and have failed real paid runs. The OSS EMA spelling is `vbt.MA.run(close, window=n, ewm=True)` - `wtype="exponential"` raises `TypeError`. When unsure of an OSS indicator signature, plain pandas (`close.rolling(n).mean()`, `close.ewm(span=n, adjust=False).mean()`) always works and is just as fast under the hood.
+**Version reality.** Backtrader is the cloudQuant fork that the platform ships, version 1.9.78 build 123 (its version string joins the two with a dot) - the exact-symbol tables in this manual (Appendix A) were introspected against that version and are authoritative. VectorBT is the **open-source** package; vectorbt-**pro** APIs (the `PF` portfolio alias, `wtype=`, `sim_*` arguments) do not exist here and have failed real paid runs. The OSS EMA spelling is `vbt.MA.run(close, window=n, ewm=True)` - `wtype="exponential"` raises `TypeError`. When unsure of an OSS indicator signature, plain pandas (`close.rolling(n).mean()`, `close.ewm(span=n, adjust=False).mean()`) always works and is just as fast under the hood.
 
 ## How the coding agent must use this manual
 
 1. Parse the strategy request into the manifest in [A-02](manual-a-operating-contract.md#a-02) (internally, as your plan - do not dump YAML into strategy files).
 2. Select exactly one engine - VectorBT by default, Backtrader only for genuinely path-dependent order logic (see [A-04](manual-a-operating-contract.md#a-04)).
-3. Resolve every indicator using the support registry. Never construct a class name from English.
+3. Resolve every indicator using the indicator support tables. Never construct a class name from English.
 4. Select a calculation profile: `BTL_CANONICAL_V1` or `ENGINE_NATIVE`.
 5. Define the signal timestamp and execution timestamp before writing entry logic ([B-02](manual-b-data-math-timing.md#b-02)).
 6. Write the strategy file in the platform authoring shape - no data loading, no engine wiring, no cost configuration.

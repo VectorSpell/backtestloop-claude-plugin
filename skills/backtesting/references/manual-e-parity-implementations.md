@@ -455,7 +455,8 @@ Also note: for one parameter set, most of these concepts are equally correct in 
 
 ```python
 def signals(data, params):
-    close = data["primary"]["close"]
+    primary = data["primary"]
+    close = primary["close"]
     fast = BTLSeededEMA.run(close, window=params.get("fast", 20))
     slow = BTLSeededEMA.run(close, window=params.get("slow", 50))
     entries = fast.ema_crossed_above(slow.ema)
