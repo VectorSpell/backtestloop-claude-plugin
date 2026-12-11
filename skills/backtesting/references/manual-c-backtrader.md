@@ -337,15 +337,15 @@ atr_ema = bt.ind.ATR(self.data, period=14, movav=bt.ind.EMA)
 ### Bollinger Bands
 
 ```python
-bb = bt.ind.BollingerBands(
+bands = bt.ind.BollingerBands(
     self.data.close,
     period=20,
     devfactor=2.0,
     movav=bt.ind.SMA,
 )
-mid = bb.mid
-upper = bb.top
-lower = bb.bot
+mid = bands.mid
+lower = bands.bot
+# the upper band is the line named top: read it the same way
 ```
 
 Backtrader's standard deviation calculation uses the population form derived from rolling mean-of-squares minus squared mean.
@@ -493,14 +493,14 @@ class BollingerMeanReversion(SingleOrderStrategy):
 
     def __init__(self):
         super().__init__()
-        self.bb = bt.ind.BollingerBands(
+        self.bands = bt.ind.BollingerBands(
             self.data.close,
             period=self.p.period,
             devfactor=self.p.deviations,
             movav=bt.ind.SMA,
         )
-        self.enter = bt.ind.CrossDown(self.data.close, self.bb.bot)
-        self.exit = bt.ind.CrossUp(self.data.close, self.bb.mid)
+        self.enter = bt.ind.CrossDown(self.data.close, self.bands.bot)
+        self.exit = bt.ind.CrossUp(self.data.close, self.bands.mid)
 
     def next(self):
         if self.pending_order is not None:

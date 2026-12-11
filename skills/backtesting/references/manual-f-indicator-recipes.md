@@ -53,7 +53,7 @@
 | ADX | `ADX` | None | Canonical `BTLDMI.adx` or TA-Lib after verification |
 | +DI/-DI | `DI`, `DMI`, `PlusDI`, `MinusDI` | None | Canonical `BTLDMI` |
 | Vortex | `Vortex` | None | Backtrader native; VectorBT custom |
-| True range | `TrueRange` / `TR` | `ATR.tr` | Canonical previous-close implementation |
+| True range | `TrueRange` / `TR` | the `tr` output of `ATR` | Canonical previous-close implementation |
 | ATR Wilder | `ATR` | No exact native Wilder default | `BTLWilderATR` |
 | Detrended Price Oscillator | `DetrendedPriceOscillator` | None | Backtrader native; VectorBT custom |
 | Awesome Oscillator | `AwesomeOscillator` | None | Backtrader native; VectorBT custom |

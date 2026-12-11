@@ -103,7 +103,7 @@ input_data:
   required_fields: [open, high, low, close, volume]
 indicators:
   - requested_name: EMA
-    resolved_implementation: bt.ind.EMA | BTLSeededEMA | vbt.MA
+    resolved_implementation: bt.ind.EMA | BTLSeededEMA | the vbt MA factory
     parameters: {period: 20}
     outputs: [ema]
     convention: SMA_seed_alpha_2_over_n_plus_1

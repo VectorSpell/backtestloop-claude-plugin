@@ -34,7 +34,7 @@ The core objects are:
 
 | Object | Responsibility |
 |---|---|
-| `vbt.MA`, `vbt.RSI`, etc. | Small set of built-in indicator factories |
+| `vbt.RSI`, `vbt.MACD`, etc. | Small set of built-in indicator factories |
 | `vbt.IndicatorFactory` | Wraps custom, Numba, or third-party indicator functions |
 | `vbt.Portfolio.from_signals` | Converts entry/exit signals into state-aware orders |
 | `vbt.Portfolio.from_orders` | Simulates explicit order-size/price arrays |
@@ -60,7 +60,7 @@ VectorBT 1.1.0 exposes exactly these high-level native indicator factories under
 
 | Class | Exact run inputs and parameters | Exact outputs | Important semantics |
 |---|---|---|---|
-| `vbt.MA` | `run(close, window, ewm=False)` | `ma` | `ewm=False` SMA; `ewm=True` pandas-style EMA span |
+| `MA` (on `vbt`) | `run(close, window, ewm=False)` | `ma` | `ewm=False` SMA; `ewm=True` pandas-style EMA span |
 | `vbt.MSTD` | `run(close, window, ewm=False)` | `mstd` | population std (`ddof=0`); optional exponential std |
 | `vbt.BBANDS` | `run(close, window=20, ewm=False, alpha=2)` | `middle`, `upper`, `lower` | extra properties `percent_b`, `bandwidth` |
 | `vbt.RSI` | `run(close, window=14, ewm=False)` | `rsi` | simple averages by default; EWM is ordinary EMA, not Wilder RMA |
@@ -91,9 +91,9 @@ Generated indicator objects expose comparison helpers based on exact input/outpu
 
 ```python
 fast = vbt.MA.run(close, window=20, ewm=True)
-slow = vbt.MA.run(close, window=50, ewm=True)
-entries = fast.ma_crossed_above(slow.ma)
-exits = fast.ma_crossed_below(slow.ma)
+slow_ma = vbt.MA.run(close, window=50, ewm=True).ma
+entries = fast.ma_crossed_above(slow_ma)
+exits = fast.ma_crossed_below(slow_ma)
 
 rsi = vbt.RSI.run(close, window=14)
 oversold = rsi.rsi_below(30)
@@ -237,9 +237,9 @@ These examples reproduce VectorBT's own defaults. They are not canonical cross-e
 def signals(data, params):
     close = data["primary"]["close"]
     fast = vbt.MA.run(close, window=params.get("fast", 20), ewm=True)
-    slow = vbt.MA.run(close, window=params.get("slow", 50), ewm=True)
-    entries = fast.ma_crossed_above(slow.ma)
-    exits = fast.ma_crossed_below(slow.ma)
+    slow_ma = vbt.MA.run(close, window=params.get("slow", 50), ewm=True).ma
+    entries = fast.ma_crossed_above(slow_ma)
+    exits = fast.ma_crossed_below(slow_ma)
     return entries, exits
 ```
 
@@ -300,8 +300,7 @@ raw_exits = stoch.percent_k_crossed_below(stoch.percent_d) & (stoch.percent_k > 
 
 ```python
 atr_native = vbt.ATR.run(high, low, close, window=14, ewm=True)
-true_range = atr_native.tr
-atr = atr_native.atr
+atr = atr_native.atr          # the result's other output, named tr, is the true range
 
 obv = vbt.OBV.run(close, volume).obv
 ```
@@ -846,7 +845,7 @@ A strategy with zero orders can be valid, but it must be explained. Common accid
 | Symptom | Likely cause | Correct repair |
 |---|---|---|
 | `AttributeError: vectorbt has no attribute X` | Invented non-native indicator | Use eight-class registry, verified integration, or custom implementation |
-| `TypeError: unexpected keyword 'wtype'` (or `vbt.PF`, `sim_*` fails) | vectorbt-**pro** API used on the platform's open-source vectorbt | EMA is `vbt.MA.run(close, window=n, ewm=True)`; when unsure of an OSS signature use plain pandas |
+| `TypeError: unexpected keyword 'wtype'` (or the `PF` portfolio alias, `sim_*` fails) | vectorbt-**pro** API used on the platform's open-source vectorbt | EMA is `vbt.MA.run(close, window=n, ewm=True)`; when unsure of an OSS signature use plain pandas |
 | `.upperband` / `.histogram` fails | Wrong output/property name | BBANDS `.upper`; MACD `.hist`; inspect `output_names` |
 | Results differ from Backtrader | EMA/RSI/ATR/MACD conventions differ (fill timing now matches: both open(t+1)) | Select profile; use canonical implementations - see B-02 |
 | Exceptional performance that vanishes out-of-sample | Future leakage in signal construction (negative shift, centered window, full-sample normalization, HTF bar used early) | Audit signal inputs for information time; fills are next-open so fill timing cannot leak, future *data* still can |

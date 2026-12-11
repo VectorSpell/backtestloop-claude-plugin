@@ -19,7 +19,7 @@ Extra feeds are part of the backtest's parameters, never of the code:
 - For a multi-timeframe strategy, use the smallest execution/entry timeframe as the backtest's `timeframe`
   and pass every slower context feed through `additional_sources`. Never collapse requested timeframes into
   one feed, and never silently drop a feed the user asked for.
-- Run `get_symbol_coverage` for every symbol the backtest will use, not only the primary one.
+- Check coverage with `get_symbol_coverage` for every symbol the backtest will use, not only the primary one.
 
 ## Feed naming and access in both engines
 

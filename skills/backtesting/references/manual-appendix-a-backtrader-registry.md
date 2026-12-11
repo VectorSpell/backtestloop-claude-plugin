@@ -250,7 +250,7 @@ Use the canonical spelling in generated code unless the user's existing code alr
 | RSI, default Wilder smoothing | `bt.indicators.RelativeStrengthIndex` | `bt.indicators.RSI`, `bt.indicators.RSI_Wilder` |
 | RSI with EMA smoothing | `bt.indicators.RSI_EMA` | explicit variant; do not confuse with default RSI |
 | RSI with SMA smoothing | `bt.indicators.RSI_SMA` | explicit variant; do not confuse with default RSI |
-| True range | `bt.indicators.TrueRange` | `bt.indicators.TR` |
+| True range | `bt.indicators.TrueRange` | `TR` (in `bt.indicators`) |
 | Average true range | `bt.indicators.AverageTrueRange` | `bt.indicators.ATR` |
 | Directional movement index | `bt.indicators.DirectionalMovementIndex` | `bt.indicators.DMI` |
 | ADX | `bt.indicators.AverageDirectionalMovementIndex` | `bt.indicators.ADX` |

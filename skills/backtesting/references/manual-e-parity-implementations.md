@@ -16,7 +16,7 @@ Use this section when the same natural-language strategy must mean the same calc
 
 | Concept | Backtrader implementation | VectorBT implementation |
 |---|---|---|
-| SMA | `bt.ind.SMA` | `vbt.MA(..., ewm=False)` |
+| SMA | `bt.ind.SMA` | `vbt.MA.run(..., ewm=False)` |
 | EMA | `bt.ind.EMA` | `BTLSeededEMA` below |
 | Wilder RMA | `bt.ind.SMMA` | `_rma_2d_nb` / custom factory |
 | RSI | `bt.ind.RSI_Safe` | `BTLWilderRSI` |

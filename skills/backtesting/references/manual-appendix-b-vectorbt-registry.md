@@ -6,7 +6,7 @@ VectorBT intentionally exposes a compact native indicator set: the standard buil
 
 | Factory | Inputs to `.run(...)` | Parameters | Output attributes | Important derived attributes / methods |
 |---|---|---|---|---|
-| `vbt.MA` | `close` | `window`, `ewm` | `.ma` | `.ma_crossed_above(...)`, `.ma_crossed_below(...)` |
+| `MA` (on `vbt`) | `close` | `window`, `ewm` | `.ma` | `.ma_crossed_above(...)`, `.ma_crossed_below(...)` |
 | `vbt.MSTD` | `close` | `window`, `ewm` | `.mstd` | generic comparison and stats accessors |
 | `vbt.BBANDS` | `close` | `window`, `ewm`, `alpha` | `.middle`, `.upper`, `.lower` | `.percent_b`, `.bandwidth` |
 | `vbt.RSI` | `close` | `window`, `ewm` | `.rsi` | `.rsi_above(...)`, `.rsi_below(...)` |
@@ -117,7 +117,7 @@ vbt.Portfolio.from_trades
 vbt.Portfolio.from_strategy
 ```
 
-Some concepts can be built with `vbt.MA` parameters, pandas/NumPy, an integration, or `IndicatorFactory`, but that does not make the invented symbol valid.
+Some concepts can be built with the `MA` factory's parameters, pandas/NumPy, an integration, or `IndicatorFactory`, but that does not make the invented symbol valid.
 
 ---
 

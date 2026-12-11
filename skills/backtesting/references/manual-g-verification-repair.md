@@ -66,7 +66,7 @@ Backtrader:  bt.ind.OBV   bt.ind.VWAP   bt.ind.SuperTrend   bt.ind.Fractal
 VectorBT:    vbt.SMA  vbt.EMA  vbt.WMA  vbt.ROC  vbt.ADX  vbt.DMI  vbt.CCI
              vbt.MFI  vbt.CMF  vbt.VWAP  vbt.PSAR  vbt.Ichimoku
              vbt.SuperTrend  vbt.DonchianChannels
-vbt-pro:     vbt.PF   wtype=...   sim_* arguments
+vbt-pro:     the PF alias   wtype=...   sim_* arguments
 ```
 
 The only native vbt factories are `MA, MSTD, BBANDS, RSI, STOCH, MACD, ATR, OBV`. Everything else: registry alias (Appendix A), pandas recipe (F-02), or canonical kernel (E-02).
