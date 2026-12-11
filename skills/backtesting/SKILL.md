@@ -90,10 +90,10 @@ balance. Do not spend them on runs that cannot answer the question (see "One run
   `bottleneck`, `numexpr`, `matplotlib`, `seaborn`, plus `backtrader`, `vectorbt` and the `btl` SDK. Write for
   this set and do NOT create a `requirements.txt` for anything in it. Add a `requirements.txt` only when the
   user explicitly wants a package outside the set (`torch`, `tensorflow`, `xgboost`, `catboost`, `pandas-ta`,
-  `ta`). If the run then fails with "Custom dependency installation is disabled on this server", extra
+  `ta`). If the run then fails with an error saying that custom dependencies are disabled on this server, extra
   packages are switched off there: delete the file with `delete_file`, tell the user in one line that the
   package is not available, and use the closest equivalent from the set (`lightgbm` or `scikit-learn` for
-  models, `btl.ta` or plain pandas for indicators). TA-Lib can never be installed.
+  models, `btl.ta` or plain pandas for indicators). TA-Lib is never available.
 - **The symbol decides everything else.** Check `get_symbol_coverage` before every create and before every
   update that changes symbol, dates or timeframe. Clamp to what the data and the plan allow, and say what you
   adjusted. Details: `references/symbols-data-and-defaults.md`.
@@ -232,11 +232,11 @@ Three failures are not fixed by editing the strategy. Do not spend repair attemp
   environment variables, running text as code, or obfuscated code. If one of these is there, remove it and say
   so. If none is there, STOP. Do not send the same code again, and never rewrite code to find out what the check
   accepts. Tell the user that BacktestLoop's code check refused the strategy, that you found nothing in it
-  that should be refused, and that BacktestLoop support (support@backtestloop.com) can review it.
+  that should be refused, and that BacktestLoop support can review it (the contact is on the BacktestLoop website).
 - **The code security check is unavailable** (`EXECUTION_SECURITY_UNAVAILABLE`). A temporary platform problem.
   Try once more; if it persists, say that BacktestLoop cannot run code right now.
 - **Market data could not be loaded** for a symbol, timeframe and dates that `get_symbol_coverage` listed as
-  available (the error names a data download or a data provider). The strategy is not the cause. Try once
+  available (the error is about fetching data or names a data provider). The strategy is not the cause. Try once
   more. If it fails again, say so plainly and offer the same test on a window that ends a few days earlier;
   do not change the symbol, timeframe or dates without the user's yes. A provider message about a "plan" is
   about BacktestLoop's own data supply, never about the user's BacktestLoop plan: do not tell the user to
@@ -282,5 +282,5 @@ Show results as charts when this conversation can display them, without being as
 and desktop draws charts in the reply, Claude Code in a terminal cannot. After a run that means the equity curve
 with the drawdown underneath; experiments and out-of-sample tests get bar charts of their returns. Where charts
 cannot be shown, write no plotting code or chart files; end the report with the backtest's page in the
-BacktestLoop app instead (`https://app.backtestloop.com/strategies/<backtest_id>`). The numbers always stay in
+BacktestLoop app instead (the `app_url` that `get_result` returns). The numbers always stay in
 the text. What to draw and from which data: "Charts" in `references/results-and-reporting.md`.

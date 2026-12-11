@@ -200,7 +200,7 @@ Expected properties:
 
 | Error code | Layer | Example | Repair action |
 |---|---|---|---|
-| `ENV_PACKAGE_MISSING` | Environment | `ModuleNotFoundError: talib` | Use a package from the standard environment (the packages rule in SKILL.md); a `requirements.txt` works only where the server allows extra packages; TA-Lib cannot be installed → use the documented custom route |
+| `ENV_PACKAGE_MISSING` | Environment | `ModuleNotFoundError: talib` | Use a package from the standard environment (the packages rule in SKILL.md); a `requirements.txt` works only where the server allows extra packages; TA-Lib is not available → use the documented custom route |
 | `ENV_VERSION_MISMATCH` | Environment | package requires newer pandas/Numba | Platform-pinned; pick an implementation that works on the shipped versions - do not rewrite strategy semantics |
 | `API_SYMBOL_MISSING` | Capability | `vbt.ADX` missing | Resolve support registry/integration/custom implementation |
 | `API_OUTPUT_MISMATCH` | Capability | `.upperband` missing | Inspect exact output names |

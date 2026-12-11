@@ -122,7 +122,7 @@ write_file
 }
 ```
 
-**Do not write a `requirements.txt` for the standard environment.** These packages are pre-installed and need
+**Do not write a `requirements.txt` for the standard environment.** These packages are part of it and need
 no file: `numpy`, `pandas`, `polars`, `pyarrow`, `scipy`, `numba`, `statsmodels`, `scikit-learn`, `lightgbm`,
 `joblib`, `matplotlib`, `seaborn`, `backtrader`, `vectorbt`. A `requirements.txt` is only for a package outside
 that set which the user explicitly asked for (`torch`, `tensorflow`, `xgboost`, `catboost`):
@@ -137,9 +137,9 @@ write_file
 }
 ```
 
-Where the server has extra packages switched off, a run that carries a `requirements.txt` fails with "Custom
-dependency installation is disabled on this server". Then delete the file (`delete_file`), tell the user in one
-line that the package is not available, and train with the closest pre-installed model (`lightgbm` or
+Where the server has extra packages switched off, a run that carries a `requirements.txt` fails with an error saying that
+custom dependencies are disabled on this server. Then delete the file (`delete_file`), tell the user in one
+line that the package is not available, and train with the closest standard model (`lightgbm` or
 `scikit-learn`).
 
 ### Step 3: Run training
@@ -240,7 +240,7 @@ def test(df: pd.DataFrame, artifact_dir: str, params: dict) -> dict:
 Same signature but receives the held-out test data. Return keys are auto-prefixed with `test_` if not already present (e.g. returning `{"accuracy": 0.55}` becomes `{"test_accuracy": 0.55}` in metrics).
 
 **No side effects at import time.** The platform imports `train.py` before calling `train()`. The module must
-import cleanly: no `os.makedirs`, file writes, downloads or network calls at module level. Do that work inside
+import cleanly: no `os.makedirs`, file writes, data fetches or network calls at module level. Do that work inside
 `train()` and write every artifact into `artifact_dir` only. (A real failure: a module-level `os.makedirs("output")`
 ended the run with "Training entry point failed to load ... PermissionError".)
 
@@ -248,7 +248,7 @@ ended the run with "Training entry point failed to load ... PermissionError".)
 
 ## Available Helpers
 
-Two helper modules are auto-injected. No install needed - just import.
+Two helper modules are auto-injected. Nothing to set up - just import.
 
 ### bb_training - Indicator Computation
 
@@ -412,7 +412,7 @@ def test(df, artifact_dir, params):
     }
 ```
 
-**requirements.txt:** none. `scikit-learn` is pre-installed.
+**requirements.txt:** none. `scikit-learn` is in the standard environment.
 
 ---
 
@@ -623,8 +623,8 @@ delete_file
 | `No train() function found` | Missing or misspelled `train` function | Ensure `def train(df, artifact_dir, params):` exists in `train.py` |
 | `No training code provided` | `train.py` is empty or missing | Write `train.py` to file storage |
 | `No market data returned` | Invalid symbol, date range, or timeframe | Check parameters match supported values |
-| `ModuleNotFoundError: xxx` | The package is not in the standard environment | Use a pre-installed equivalent, or add the package to `requirements.txt` when the user asked for it |
-| `Custom dependency installation is disabled on this server` | The run carries a `requirements.txt` and the server has extra packages switched off | Delete `requirements.txt`, tell the user the package is not available, use a pre-installed equivalent |
+| `ModuleNotFoundError: xxx` | The package is not in the standard environment | Use an equivalent from the standard environment, or add the package to `requirements.txt` when the user asked for it |
+| An error saying custom dependencies are disabled on this server | The run carries a `requirements.txt` and the server has extra packages switched off | Delete `requirements.txt`, tell the user the package is not available, use an equivalent from the standard environment |
 | `Training run has no parameters` | `params` not set on the training run | Update the training run with valid params |
 | `Training run is already running` | Duplicate run attempt | Wait for current run to finish or stop it first |
 | `cannot insert datetime, already exists` | Code added a `datetime` column before calling `compute_indicators` | Do NOT add a `datetime` column - the DataFrame already has a DatetimeIndex. Pass `df` directly to `compute_indicators()` |
@@ -650,7 +650,7 @@ delete_file
 2. **Write `train.py`** (as `code` at creation, or with `write_file`) using the template above. Adapt indicators to
    the user's request.
 
-3. **No `requirements.txt`**: `scikit-learn` and `lightgbm` are pre-installed.
+3. **No `requirements.txt`**: `scikit-learn` and `lightgbm` are in the standard environment.
 
 4. **Run** via `run_training`, poll `get_training_run`, and tell the user how it is going.
 
@@ -697,12 +697,12 @@ delete_file
 
 3. **Suggest and implement** improvements:
    - Add more indicators (ATR, MACD, BBands, ADX, etc.)
-   - Try a different model (LightGBM, GradientBoosting, RandomForest, all pre-installed)
+   - Try a different model (LightGBM, GradientBoosting, RandomForest, all in the standard environment)
    - Tune hyperparameters (n_estimators, max_depth, learning_rate)
    - Add feature engineering (lag features, rolling stats, price ratios)
    - Increase training data date range
 
-4. **Update** `train.py` via `edit_file` or `write_file`. Stay inside the pre-installed packages (Step 2).
+4. **Update** `train.py` via `edit_file` or `write_file`. Stay inside the standard environment's packages (Step 2).
 
 5. **Re-run** via `run_training` and compare metrics to the previous run.
 
@@ -711,10 +711,10 @@ delete_file
 1. **Create** via `create_training_run` with `requires_gpu: true`, `required_gpu_type: "t4"` or higher (when the
    user's plan includes that GPU).
 
-2. **Write `requirements.txt`** via `write_file` with `torch` (or `tensorflow`). Neither is pre-installed, so
-   this is the one case that needs the file. If the run fails with "Custom dependency installation is disabled
-   on this server", deep-learning packages are not available there: delete the file, say so, and offer a
-   pre-installed model instead (`scikit-learn`'s `MLPClassifier` or `lightgbm`, on CPU).
+2. **Write `requirements.txt`** via `write_file` with `torch` (or `tensorflow`). Neither is in the standard environment, so
+   this is the one case that needs the file. If the run fails with an error saying custom dependencies are
+   disabled on this server, deep-learning packages are not available there: delete the file, say so, and offer a
+   standard model instead (`scikit-learn`'s `MLPClassifier` or `lightgbm`, on CPU).
 
 3. **Write `train.py`** via `write_file` using PyTorch. Save model with:
    ```python
@@ -783,7 +783,7 @@ Default filename for `load_trained_model()` is `"model.pkl"`. For other filename
 
 7. **Chronological splits only.** Never shuffle time series data. The platform handles splitting automatically via `test_split` and `val_split`.
 
-8. **Pre-installed packages:** `numpy`, `pandas`, `polars`, `pyarrow`, `scipy`, `numba`, `statsmodels`, `scikit-learn`, `lightgbm`, `joblib`, `matplotlib`, `seaborn`, `backtrader`, `vectorbt`. Do not write a `requirements.txt` for these. Anything else (`torch`, `tensorflow`, `xgboost`, `catboost`) needs one and works only where the server allows extra packages (Step 2).
+8. **Standard packages:** `numpy`, `pandas`, `polars`, `pyarrow`, `scipy`, `numba`, `statsmodels`, `scikit-learn`, `lightgbm`, `joblib`, `matplotlib`, `seaborn`, `backtrader`, `vectorbt`. Do not write a `requirements.txt` for these. Anything else (`torch`, `tensorflow`, `xgboost`, `catboost`) needs one and works only where the server allows extra packages (Step 2).
 
 9. **Use `requires_gpu: false` for sklearn and lightgbm.** Avoids unnecessary GPU costs and queue times.
 

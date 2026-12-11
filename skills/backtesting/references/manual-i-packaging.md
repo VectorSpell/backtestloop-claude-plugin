@@ -10,7 +10,7 @@ There is no shared `backtestloop_runtime` module importable from strategy code. 
 <a id="i-02"></a>
 ## I-02. Dependencies
 
-The runtime ships `backtrader` (pinned fork), open-source `vectorbt`, `pandas`, `numpy`, `numba`, and the standard scientific stack. The packages rule in SKILL.md lists the full set. Extras need a `requirements.txt`, which works only where the server allows extra packages. Native-library packages (TA-Lib) cannot be installed - use the documented custom implementations instead.
+The runtime ships `backtrader` (pinned fork), open-source `vectorbt`, `pandas`, `numpy`, `numba`, and the standard scientific stack. The packages rule in SKILL.md lists the full set. Extras need a `requirements.txt`, which works only where the server allows extra packages. Native-library packages (TA-Lib) are not available - use the documented custom implementations instead.
 
 <a id="i-03"></a>
 ## I-03. Latency and caching

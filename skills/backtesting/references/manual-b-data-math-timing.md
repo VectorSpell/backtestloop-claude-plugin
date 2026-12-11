@@ -13,7 +13,7 @@
 <a id="b-01"></a>
 ## B-01. Canonical OHLCV data contract
 
-**In BacktestLoop, every injected feed already satisfies this contract** - the platform's market-data layer downloads, validates, and normalizes all bars before the strategy sees them. The strategy MUST NOT re-validate, re-sort, rename columns, or fabricate bars. The guarantees:
+**In BacktestLoop, every injected feed already satisfies this contract** - the platform's market-data layer loads, validates, and normalizes all bars before the strategy sees them. The strategy MUST NOT re-validate, re-sort, rename columns, or fabricate bars. The guarantees:
 
 - `DatetimeIndex`, monotonically increasing and unique;
 - lowercase fields `open`, `high`, `low`, `close`, `volume`;

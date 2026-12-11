@@ -13,7 +13,7 @@
 <a id="f-01"></a>
 ## F-01. Common indicator support matrix
 
-“Optional” means capability exists only if a third-party dependency is installed and runtime discovery succeeds. “Custom” points to a documented formula or implementation route; it does not permit guessing a class.
+“Optional” means capability exists only if a third-party dependency is present and runtime discovery succeeds. “Custom” points to a documented formula or implementation route; it does not permit guessing a class.
 
 | Indicator/concept | Backtrader core | VectorBT native | Preferred BacktestLoop route |
 |---|---|---|---|
@@ -271,7 +271,7 @@ Will parameters be swept across many combinations?
   yes -> IndicatorFactory or precomputed cache
   no  -> keep the simplest callable/Series implementation
 
-Is a verified optional library already installed and semantically correct?
+Is a verified optional library already available and semantically correct?
   yes -> wrapper is allowed after introspection and fixture test
   no  -> use the documented custom route
 ```

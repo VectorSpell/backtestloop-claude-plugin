@@ -1,8 +1,7 @@
 {
   "name": "backtestloop",
   "owner": {
-    "name": "VectorSpell Ltd",
-    "email": "support@backtestloop.com"
+    "name": "VectorSpell Ltd"
   },
   "description": "BacktestLoop for Claude: backtest trading strategies from a conversation.",
   "plugins": [

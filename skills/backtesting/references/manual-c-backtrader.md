@@ -128,7 +128,7 @@ Do not generate `bt.ind.Fractal`; it is not exported there in `1.9.78.123`.
 
 | Platform-owned step | What the runner does | What the strategy must NOT do |
 |---|---|---|
-| Data feeds | Injects every job feed (primary + `additionalSources`), each named `{SYMBOL}_{TIMEFRAME}` | No `bt.feeds.PandasData(...)`, no `cerebro.adddata`, no file/network reads |
+| Data feeds | Injects every job feed (primary + `additionalSources`), each named `SYMBOL_TIMEFRAME` | No `bt.feeds.PandasData(...)`, no `cerebro.adddata`, no file/network reads |
 | Cerebro | Constructs Cerebro, attaches the strategy, runs it | No `bt.Cerebro()`, no `cerebro.run()`, no `if __name__ == "__main__"` |
 | Cash | `broker.setcash(start_cash)` from the job's initial-cash parameter | No `setcash` |
 | Costs | `broker.setcommission(...)` from the platform **broker fee model** for the symbol's asset class (commission, margin, contract multiplier, stocklike flag) | No `setcommission`, no `set_slippage_*`, no invented fee numbers |
@@ -602,7 +602,7 @@ risk_per_unit = ATR * stop_multiple * contract_multiplier
 units = floor(cash_risk / risk_per_unit)
 ```
 
-A robust example that installs stop/target orders from the actual fill:
+A robust example that places stop/target orders from the actual fill:
 
 ```python
 import math
@@ -695,11 +695,11 @@ Costs come from the platform's **broker fee model** for the job's symbol/asset c
 <a id="c-11"></a>
 ## C-11. Data feeds - injected by the platform, never constructed
 
-The strategy never constructs feeds. The platform's market-data layer downloads all bars (the strategy has no data-acquisition role at all) and the runner attaches one feed per job source:
+The strategy never constructs feeds. The platform's market-data layer loads all bars (the strategy has no data-acquisition role at all) and the runner attaches one feed per job source:
 
 - The **primary** feed comes from the job's symbol/timeframe parameters.
 - Each **additional source** (the job's `additionalSources`) becomes another feed.
-- Every feed is named `{SYMBOL}_{TIMEFRAME}` (e.g. `AAPL_1d`, `NVDA_1h`, `SPY_5m`).
+- Every feed is named `SYMBOL_TIMEFRAME` (e.g. `AAPL_1d`, `NVDA_1h`, `SPY_5m`).
 
 Access patterns inside the strategy:
 
@@ -716,7 +716,7 @@ Standard lines on every feed: `open`, `high`, `low`, `close`, `volume`. Custom d
 <a id="c-12"></a>
 ## C-12. Multiple assets and timeframes
 
-Multi-asset and multi-timeframe jobs are configured through the job's `additionalSources` - the platform injects one feed per source, named `{SYMBOL}_{TIMEFRAME}`. There is no `cerebro.resampledata` in strategy code; a higher timeframe is simply another injected feed (e.g. primary `AAPL_1m` plus additional `AAPL_1d`).
+Multi-asset and multi-timeframe jobs are configured through the job's `additionalSources` - the platform injects one feed per source, named `SYMBOL_TIMEFRAME`. There is no `cerebro.resampledata` in strategy code; a higher timeframe is simply another injected feed (e.g. primary `AAPL_1m` plus additional `AAPL_1d`).
 
 Core rules (must follow):
 
@@ -1006,7 +1006,7 @@ This implementation is idempotent because each current value is derived from cur
 <a id="c-15"></a>
 ## C-15. Optional TA-Lib integration
 
-When the Python TA-Lib package and native library are installed, Backtrader dynamically exposes TA-Lib functions under `bt.talib`. This is optional capability, not a core guarantee.
+When the Python TA-Lib package and native library are present, Backtrader dynamically exposes TA-Lib functions under `bt.talib`. This is optional capability, not a core guarantee.
 
 ```python
 import backtrader as bt
@@ -1017,7 +1017,7 @@ def require_bt_talib(name: str):
     if candidate is None:
         raise RuntimeError(
             f"TA-Lib indicator {name!r} is unavailable. "
-            "Install/verify TA-Lib or use a documented custom implementation."
+            "Make TA-Lib available or use a documented custom implementation."
         )
     return candidate
 

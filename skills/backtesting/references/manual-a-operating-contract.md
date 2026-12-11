@@ -19,7 +19,7 @@ The following behavior is forbidden:
 - Guessing that `bt.indicators.<EnglishIndicatorName>` exists.
 - Guessing that `vbt.<IndicatorName>` exists.
 - Guessing output names such as `.value`, `.upperband`, `.histogram`, or `.signal_line`.
-- Assuming an optional integration such as TA-Lib, pandas-ta, or `ta` is installed.
+- Assuming an optional integration such as TA-Lib, pandas-ta, or `ta` is available.
 - Translating a Pine Script or TradingView name directly into a Python class name.
 - Treating a similarly named indicator as mathematically identical.
 - Catching `AttributeError` and silently replacing the requested indicator with something else.
@@ -178,9 +178,9 @@ A production strategy file MUST contain all of the following - and nothing platf
 4. Signal-to-execution timing consistent with the engine's platform semantics ([B-02](manual-b-data-math-timing.md#b-02)).
 5. Position sizing (explicit `size`/`target` in Backtrader; optional size series in VectorBT).
 6. Exactly one authoring interface: `def signals(data, params)` (VectorBT) or `class Strategy(bt.Strategy)` (Backtrader).
-7. Parameters read from `params` / `self.p` so experiments can override them - never hardcoded symbols, timeframes, dates, or paths.
+7. TUNABLES ARE PARAMETERS - ALWAYS. Every numeric threshold, period, lookback, percentage, multiplier, offset, session boundary and on/off filter the logic uses MUST be a strategy parameter the code actually READS (VectorBT: `params.get("key", default)`; Backtrader: declared in `params = dict(...)` AND read via `self.p.key`), with defaults exactly equal to the requested or chosen values so the first run behaves identically to hardcoding them. Hardcoding a tunable inside the logic is an error: it makes the strategy impossible to vary in experiments without another code edit. Values the user explicitly specified become parameters too, with their value as the default. Only true structural constants (fixed engine conventions, unit conversions, bars-per-day arithmetic) stay inline - and never hardcoded symbols, timeframes, dates, or paths.
 
-A strategy file MUST NOT contain: data downloads or feed construction, Cerebro/broker/cash configuration, fee or slippage settings, plotting, `if __name__ == "__main__"` runners, or smoke-test scaffolding. The platform runner provides all of that.
+A strategy file MUST NOT contain: data fetching or feed construction, Cerebro/broker/cash configuration, fee or slippage settings, plotting, `if __name__ == "__main__"` runners, or smoke-test scaffolding. The platform runner provides all of that.
 
 A snippet such as `ema = close.ewm(span=20).mean()` without signal timing and entry/exit rules is not a complete strategy implementation.
 

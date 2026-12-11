@@ -23,7 +23,7 @@ Extra feeds are part of the backtest's parameters, never of the code:
 
 ## Feed naming and access in both engines
 
-The same feed-naming convention (`{SYMBOL}_{TIMEFRAME}`, e.g. `AAPL_1d`, `NVDA_1h`) applies to both engines. Only the access pattern differs:
+The same feed-naming convention (`SYMBOL_TIMEFRAME`, e.g. `AAPL_1d`, `NVDA_1h`) applies to both engines. Only the access pattern differs:
 
 * **VectorBT (preferred default)** - `data["AAPL_1d"]` returns a `pd.DataFrame` with columns `open/high/low/close/volume` and a datetime index; combine series with normal pandas operations.
 * **Backtrader (fallback)** - `self.getdatabyname("AAPL_1d")` returns a feed object whose latest close is `feed.close[0]`.
@@ -64,7 +64,7 @@ The patterns below apply to Backtrader's event-driven `Strategy` class. Use them
 
 #### Feed naming convention (IMPORTANT)
 
-**All feeds** (both primary and additional) are named using the pattern: `{SYMBOL}_{TIMEFRAME}`
+**All feeds** (both primary and additional) are named using the pattern: `SYMBOL_TIMEFRAME`
 
 Examples:
 - `AAPL_1d` - Apple daily bars (primary)

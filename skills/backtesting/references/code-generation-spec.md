@@ -58,7 +58,7 @@ def signals(data, params):
     data   : dict[str, pd.DataFrame] keyed by feed alias.
              data["primary"] is always the primary feed (OHLCV + datetime index).
              Each additional source is accessible by its alias (same naming convention
-             as Backtrader: "{SYMBOL}_{TIMEFRAME}", e.g. data["AAPL_1d"]).
+             as Backtrader: "SYMBOL_TIMEFRAME", e.g. data["AAPL_1d"]).
     params : dict of strategy parameters supplied by the job.
 
     Returns either:
@@ -98,7 +98,7 @@ Use the following conventions for VectorBT:
 
 ### Backtrader (fallback engine - only when VectorBT can't express the logic)
 
-Use Backtrader ONLY when the strategy is genuinely event-driven and cannot be expressed as boolean signal arrays - see the "Strategies that REQUIRE Backtrader" list above. Backtrader uses the [cloudQuant/backtrader](https://github.com/cloudQuant/backtrader) fork. Below is an example of a backtrader strategy:
+Use Backtrader ONLY when the strategy is genuinely event-driven and cannot be expressed as boolean signal arrays - see the "Strategies that REQUIRE Backtrader" list above. Backtrader here is the cloudQuant fork of backtrader. Below is an example of a backtrader strategy:
 
 ```python
 import backtrader as bt

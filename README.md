@@ -22,7 +22,7 @@ has no hooks, scripts or programs, so it runs nothing on your computer.
 
 ## What you need
 
-A BacktestLoop account (free to start) at <https://app.backtestloop.com>. The first time Claude uses the
+A BacktestLoop account (free to start) at [app.backtestloop.com](https://app.backtestloop.com). The first time Claude uses the
 connector you sign in to BacktestLoop and approve the connection. Backtests, experiments and training use
 credits from your BacktestLoop balance; paper trading needs a paid plan.
 
@@ -34,15 +34,9 @@ In Claude Code, run:
 /plugin install backtestloop --marketplace VectorSpell/backtestloop-claude-plugin
 ```
 
-Claude Code versions before 2.1.275 need two steps:
-
-```
-/plugin marketplace add VectorSpell/backtestloop-claude-plugin
-/plugin install backtestloop@backtestloop
-```
-
-In the Claude app on the web and desktop, the guide at <https://backtestloop.com/docs/claude-integration>
-shows how to add the plugin and connect BacktestLoop.
+That line needs Claude Code 2.1.275 or later. For older versions, and for the Claude app on the web and
+desktop, the [setup guide](https://backtestloop.com/docs/claude-integration) shows how to add the plugin and
+connect BacktestLoop.
 
 ## How to use it
 
@@ -60,8 +54,8 @@ In the Claude app on the web and desktop, results come with charts: the equity c
 charts for comparisons and out-of-sample years. In Claude Code you get the numbers and a link to the backtest's
 charts in BacktestLoop.
 
-The setup steps, more examples and troubleshooting are in the guide at
-<https://backtestloop.com/docs/claude-integration>.
+The setup steps, more examples and troubleshooting are in the
+[setup guide](https://backtestloop.com/docs/claude-integration).
 
 ## What data is sent
 
@@ -69,7 +63,7 @@ The connector sends BacktestLoop what the work needs: the strategy, analysis and
 writes, the parameters of each backtest (symbol, timeframe, dates, settings), the requests to read your
 backtests and results, and for a video question the YouTube link and your question. Nothing else from your
 conversation is sent. Everything is stored in your own BacktestLoop account, where you can view and delete it.
-See the privacy policy at <https://backtestloop.com/privacy>.
+See the [privacy policy](https://backtestloop.com/privacy).
 
 ## Support
 

@@ -174,7 +174,7 @@ def signals(data, params):
     data   : dict[str, pd.DataFrame] keyed by feed alias.
              data["primary"] is always the primary feed (open/high/low/close/volume,
              datetime index). Each additional source is also available under its
-             "{SYMBOL}_{TIMEFRAME}" alias (e.g. data["AAPL_1d"], data["NVDA_1h"]).
+             "SYMBOL_TIMEFRAME" alias (e.g. data["AAPL_1d"], data["NVDA_1h"]).
     params : dict of strategy parameters supplied by the job (experiment-overridable).
 
     Returns either:
@@ -390,7 +390,7 @@ portfolio = vbt.Portfolio.from_signals(
 )
 ```
 
-If the exact installed enum lacks an expected attribute because of version drift, introspect it rather than replacing it with a guessed integer:
+If the runtime's exact enum lacks an expected attribute because of version drift, introspect it rather than replacing it with a guessed integer:
 
 ```python
 from vectorbt.portfolio import enums
@@ -615,7 +615,7 @@ Grid APIs (`vbt.MA.run([...])`, `run_combs`, `param_product=True`, `run_unique=T
 
 VectorBT can dynamically wrap TA-Lib, pandas-ta, and the `ta` package. These libraries are optional and have independent APIs and conventions.
 
-**BacktestLoop availability:** none of these are guaranteed in the runtime. Pure-Python packages (`pandas-ta`, `ta`) can only come from the job's `requirements.txt`, which works only where the server allows extra packages (the packages rule in SKILL.md). **Avoid TA-Lib** - it needs a native C library that `requirements.txt` cannot install, so `import talib` fails at runtime. In practice the safest route is the one that needs no extra dependency at all: plain pandas/NumPy formulas ([D-16](#d-16), [F-02](manual-f-indicator-recipes.md#f-02)) or the canonical Numba kernels ([E-02](manual-e-parity-implementations.md#e-02)). Reach for an integration only when the user explicitly wants that library's exact values.
+**BacktestLoop availability:** none of these are guaranteed in the runtime. Pure-Python packages (`pandas-ta`, `ta`) can only come from the job's `requirements.txt`, which works only where the server allows extra packages (the packages rule in SKILL.md). **Avoid TA-Lib** - it needs a native C library that `requirements.txt` cannot provide, so `import talib` fails at runtime. In practice the safest route is the one that needs no extra dependency at all: plain pandas/NumPy formulas ([D-16](#d-16), [F-02](manual-f-indicator-recipes.md#f-02)) or the canonical Numba kernels ([E-02](manual-e-parity-implementations.md#e-02)). Reach for an integration only when the user explicitly wants that library's exact values.
 
 ### TA-Lib
 
@@ -645,7 +645,7 @@ SupertrendTA = vbt.pandas_ta(requested)
 print(SupertrendTA.input_names, SupertrendTA.param_names, SupertrendTA.output_names)
 ```
 
-The discoverable name and dynamic outputs depend on the installed pandas-ta implementation/version. Do not hard-code output names until inspected.
+The discoverable name and dynamic outputs depend on the pandas-ta implementation/version in the runtime. Do not hard-code output names until inspected.
 
 ### `ta`
 
@@ -798,7 +798,7 @@ A genuinely multi-asset **portfolio** (simultaneous positions in several symbols
 <a id="d-18"></a>
 ## D-18. Engine dispatch - do not touch it in BacktestLoop
 
-The platform runtime ships open-source vectorbt with the standard CPU/Numba kernels. Do **not** pass `engine=` arguments or attempt Rust acceleration - `vectorbt-rust` is not installed, and dispatch flags add failure modes without benefit at platform job sizes. First-run Numba compilation latency is a platform concern (the runtime prewarms common kernels); it is not a reason to restructure strategy code.
+The platform runtime ships open-source vectorbt with the standard CPU/Numba kernels. Do **not** pass `engine=` arguments or attempt Rust acceleration - `vectorbt-rust` is not available, and dispatch flags add failure modes without benefit at platform job sizes. First-run Numba compilation latency is a platform concern (the runtime prewarms common kernels); it is not a reason to restructure strategy code.
 
 Performance policy for strategy code:
 

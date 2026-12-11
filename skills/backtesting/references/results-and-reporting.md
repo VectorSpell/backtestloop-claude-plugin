@@ -103,8 +103,10 @@ cannot, and the Claude phone apps do not render them.
   progress updates.
 - **When you cannot** (for example Claude Code in a terminal): do not write plotting code, images or HTML files
   as a stand-in unless the user asks for a file. Give the text report and end it with the backtest's page in
-  the BacktestLoop app, where its charts are: `https://app.backtestloop.com/strategies/<backtest_id>`. Where
-  charts are shown, give this link too, once per backtest, the first time you report it.
+  the BacktestLoop app, where its charts are: the `app_url` that `get_result` and `get_results_summary`
+  return. If a result carries no `app_url`, say that the backtest is in the user's BacktestLoop app and
+  give its name and id. Where charts are shown, give this link too, once per backtest, the first time you
+  report it.
 
 Charts add to the text and never replace it. Every number the user needs (the headline metrics, the table per
 variation or per year, the verdict) stays in the message, so the report still works where charts do not render.
@@ -218,7 +220,7 @@ Two result shapes routinely mislead beginners. Handle them explicitly:
   exit.
 - **Slippage dominance.** When analysing a heavily losing high-frequency result, compare the modelled slippage
   per fill with the strategy's stop distance and its average result per trade. The platform's default slippage
-  depends on the asset class: futures 1 tick per fill, forex 0.01% of the price (about 1 pip), equities and
+  depends on the asset class: futures 1 tick per fill, forex 0.01% of the price (one basis point), equities and
   crypto 0.05% of the price; the result states the model that was applied. If the slippage per round trip is
   comparable to or larger than either, SAY SO explicitly: the strategy is structurally unviable at that
   timeframe and stop geometry whatever its signal quality, and win-rate-against-payoff arithmetic alone
